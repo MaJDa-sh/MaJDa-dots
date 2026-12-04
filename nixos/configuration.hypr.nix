@@ -1,10 +1,15 @@
-# Edit this configuration file to define what should be installed on
-# your system. Help is available in the configuration.nix(5) man page, on
-# https://search.nixos.org/options and in the NixOS manual (`nixos-help`).
+# NixOS configuration for the Hyprland setup.
+#
+# Everything that differs between machines (user name, boot loader, GPU, swap,
+# SSH keys, laptop vs desktop) lives in ./host.nix, which install.sh generates
+# from the running system and never overwrites. hardware-configuration.nix is
+# also per machine and is never copied from this repo.
 
 { config, lib, pkgs, ... }:
 
 let
+  host = import ./host.nix;
+
   unstable = import (builtins.fetchTarball "https://github.com/NixOS/nixpkgs/archive/nixos-unstable.tar.gz") {
     config = config.nixpkgs.config;
   };
@@ -16,6 +21,8 @@ in
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
     ];
+
+  networking.hostName = host.hostName;
 
   # Use the GRUB 2 boot loader.
   boot.loader.systemd-boot.enable = true;
@@ -32,8 +39,7 @@ in
   # Define on which hard drive you want to install Grub.
   # boot.loader.grub.device = "/dev/sda"; # or "nodev" for efi only
 
-  nixpkgs.config.allowUnfree = true; 
-  # networking.hostName = "nixos"; # Define your hostname.
+  nixpkgs.config.allowUnfree = true;
 
   # Configure network connections interactively with nmcli or nmtui.
   networking.networkmanager.enable = true;
@@ -42,7 +48,7 @@ in
 
   programs.nix-ld.enable = true;
 
-  nix.settings.trusted-users = [ "root" "kacper" ];
+  nix.settings.trusted-users = [ "root" host.user ];
 
   hardware.bluetooth.enable = true;
   hardware.bluetooth.powerOnBoot = true;
@@ -103,7 +109,7 @@ in
   programs.fish.enable = true;
 
   # Define a user account. Don't forget to set a password with ‘passwd’.
-  users.users.kacper = {
+  users.users.${host.user} = {
     isNormalUser = true;
     shell = pkgs.fish;
     extraGroups = [ "wheel" "networkManager" "video" "audio" ];
@@ -175,6 +181,7 @@ fonts = {
      python315
    ];
 
-  system.stateVersion = "25.11";
+  # Set once at install time and never changed afterwards, so it is per machine.
+  system.stateVersion = host.stateVersion;
 
 }
