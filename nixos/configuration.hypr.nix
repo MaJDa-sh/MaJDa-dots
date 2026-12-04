@@ -230,14 +230,14 @@ fonts = {
 
      asdf-vm
 
-     slack
-     unstable.devenv
+     unstable.slack
+     devenv
      fastfetch
      fzf
 
-     claude-code
+     unstable.claude-code
 
-     signal-desktop
+     unstable.signal-desktop
 
      unstable.gemini-cli
 
