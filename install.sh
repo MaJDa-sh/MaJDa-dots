@@ -135,7 +135,12 @@ else
         sudo cp -a /etc/nixos /etc/nixos.bak
     fi
 
-    sudo cp nixos/hardware-configuration.nix /etc/nixos/
+    # Hardware scan: always this machine's own, never the repo's.
+    if [ ! -f /etc/nixos/hardware-configuration.nix ]; then
+        warn "No hardware-configuration.nix found, generating one."
+        sudo nixos-generate-config --show-hardware-config \
+            | sudo tee /etc/nixos/hardware-configuration.nix >/dev/null
+    fi
 
     sudo cp "nixos/configuration.$WM.nix" /etc/nixos/configuration.nix
 
