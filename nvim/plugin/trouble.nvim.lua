@@ -1,3 +1,5 @@
+require("trouble").setup({})
+
 -- Buffer diagnostics
 vim.keymap.set("n", "<leader>xx", "<cmd>Trouble diagnostics toggle filter.buf=0<cr>", {
 	desc = "Buffer Diagnostics (Trouble)",
