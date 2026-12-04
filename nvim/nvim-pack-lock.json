@@ -93,6 +93,10 @@
       "rev": "dfbfaa967a6f7ec50789bead7ef87e336c1fa63c",
       "src": "https://github.com/nvim-tree/nvim-web-devicons"
     },
+    "ollama.nvim": {
+      "rev": "45e58779fecde7ac5b8f62800bbe7180d4b48507",
+      "src": "https://github.com/nomnivore/ollama.nvim"
+    },
     "rainbow-delimiters": {
       "rev": "a798325b7f36acc62741d1029930a7b96d4dd4bf",
       "src": "https://github.com/HiPhish/rainbow-delimiters.nvim"

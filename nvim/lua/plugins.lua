@@ -1,5 +1,6 @@
 vim.pack.add({
   { src = "https://github.com/saghen/blink.cmp",                            version = "v1",                      name = "blink.cmp" },
+  { src = "https://github.com/nomnivore/ollama.nvim",                       name = "ollama.nvim" },
   { src = "https://github.com/akinsho/bufferline.nvim",                     name = "bufferline" },
   { src = "https://github.com/stevearc/conform.nvim",                       name = "conform" },
   { src = "https://github.com/sindrets/diffview.nvim",                      name = "diffview" },
