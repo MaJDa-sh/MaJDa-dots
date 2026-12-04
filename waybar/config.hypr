@@ -17,6 +17,33 @@
     "battery"
   ],
 
+"hyprland/workspaces": {
+  "disable-scroll": true,
+  "all-outputs": true,
+  "format": "{windows}",
+  "format-window-separator": " ",
+  "window-rewrite-default": "󰘔",
+  "window-rewrite": {
+    "class<firefox>": "",
+    "class<chromium>": "",
+    "class<google-chrome>": "",
+    "class<code>": "󰨞",
+    "class<discord>": "",
+    "class<spotify>": "",
+    "class<org.telegram.desktop>": "",
+    "class<steam>": "",
+    "class<kitty>": "",
+    "class<slack>": "󰒱",
+    "class<foot> title<.*Claude.*>": "✳",
+    "class<foot> title<.*Codex.*>": "󰘦",
+    "class<foot> title<.*nvim.*>": "",
+    "class<foot> title<.*spotatui.*>": "󰓇",
+    "class<foot> title<.*siggy.*>": "󰭻",
+    "class<foot> title<.*lazygit.*>": "󰊢",
+    "class<foot>": ""
+  }
+},
+
   "clock": {
     "format": "  {:%H:%M}",
     "tooltip-format": "{:%A, %d %B %Y}"
