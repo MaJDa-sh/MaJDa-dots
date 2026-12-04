@@ -24,6 +24,12 @@ in
 
   networking.hostName = host.hostName;
 
+  services.tailscale.enable = true;
+networking.firewall = {
+  enable = true;
+  trustedInterfaces = [ "tailscale0" ];
+};
+
   # ---- Boot loader (EFI vs legacy BIOS is detected by install.sh) -------------
   boot.loader = if host.efi then {
     systemd-boot.enable = true;
