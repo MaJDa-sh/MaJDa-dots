@@ -270,6 +270,7 @@ install_config fish
 install_config dunst
 install_config foot
 install_config nvim
+install_config mvim # second config, started with `mvim` (NVIM_APPNAME=mvim)
 
 if [ "$WM" = "hypr" ]; then
     install_config hypr
