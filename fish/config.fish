@@ -15,8 +15,9 @@ set -gx PATH $HOME/.npm-global/bin $PATH
 set -gx ASDF_DATA_DIR $HOME/.asdf
 set -gx PATH $ASDF_DATA_DIR/shims $PATH
 
-set -U fish_color_normal normal
-set -U fish_color_command normal
-set -U fish_color_autosuggestion brblack
-set -U fish_color_param normal
-set -U fish_color_comment brblack
+# Theme (global, not universal: fish >= 4.3 migrates universal theme vars away)
+set -g fish_color_normal normal
+set -g fish_color_command normal
+set -g fish_color_autosuggestion brblack
+set -g fish_color_param normal
+set -g fish_color_comment brblack
