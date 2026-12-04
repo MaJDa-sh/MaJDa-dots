@@ -17,6 +17,22 @@ err()  { echo -e "${RED}$*${NC}" >&2; }
 cd "$(dirname "$(readlink -f "$0")")"
 
 WM=""
+SKIP_NIXOS=0
+
+while [ $# -gt 0 ]; do
+    case "$1" in
+        --wm) WM="${2:-}"; shift 2 ;;
+        --wm=*) WM="${1#--wm=}"; shift ;;
+        --skip-nixos) SKIP_NIXOS=1; shift ;;
+        -h|--help) sed -n '2,15p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+        *) err "Unknown option: $1"; exit 1 ;;
+    esac
+done
+
+if [ "$(id -u)" -eq 0 ]; then
+    err "Run this as your normal user, not root (sudo is requested when needed)."
+    exit 1
+fi
 
 CONFIG="${XDG_CONFIG_HOME:-$HOME/.config}"
 
@@ -100,7 +116,9 @@ cp "waybar/config.$WM" "$CONFIG/waybar/config"
 # NixOS configuration
 # ------------------------------------------------------------------------------
 
-if [ ! -e /etc/NIXOS ]; then
+if [ "$SKIP_NIXOS" -eq 1 ]; then
+    warn "Skipping NixOS configuration (--skip-nixos)."
+elif [ ! -e /etc/NIXOS ]; then
     warn "Not running on NixOS, skipping /etc/nixos."
 else
     info "Requesting sudo to install the NixOS configuration to /etc/nixos..."
