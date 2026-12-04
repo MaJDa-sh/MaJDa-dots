@@ -8,6 +8,7 @@ end
 fish_vi_key_bindings
 
 set -gx EDITOR nvim
+set -gx DEVENV_NO_TUI 1
 
 set -gx PATH $HOME/.npm-global/bin $PATH
 
