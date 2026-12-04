@@ -58,7 +58,8 @@ in
     openssl
   ];
 
-  powerManagement.cpuFreqGovernor = "performance";
+  # Laptops save battery, desktops run flat out.
+  powerManagement.cpuFreqGovernor = if host.laptop then "powersave" else "performance";
 
   # Set your time zone.
   time.timeZone = "Europe/Warsaw";
