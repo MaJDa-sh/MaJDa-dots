@@ -1,0 +1,5 @@
+# Copy to ~/.config/fish/local.fish (install.sh does this for you).
+# Machine-specific settings and secrets go here; this file is never committed.
+
+# set -gx LINEAR_API_KEY lin_api_...
+# set -gx OLLAMA_HOST http://127.0.0.1:11434

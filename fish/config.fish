@@ -45,3 +45,9 @@ if test -d $HOME/flowMEE
     alias s "cd ~/flowMEE/ && devenv shell -- make dev"
     alias b "cd ~/flowMEE/ && devenv shell -- make build"
 end
+
+# Machine-specific settings and secrets (API keys, hosts). Not tracked in git;
+# install.sh creates it and keeps it across reinstalls.
+if test -f $__fish_config_dir/local.fish
+    source $__fish_config_dir/local.fish
+end
