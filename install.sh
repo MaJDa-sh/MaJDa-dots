@@ -1,5 +1,19 @@
 #!/usr/bin/env bash
 # Installs these dotfiles into ~/.config and (on NixOS) /etc/nixos.
+#
+# Files that only make sense on one machine are never copied from the repo:
+#   /etc/nixos/hardware-configuration.nix  kept as is (generated if missing)
+#   /etc/nixos/host.nix                    Hyprland setup only: generated from this
+#                                          machine (user, boot loader, GPU, swap, SSH
+#                                          keys, ...) and kept
+#   /etc/nixos/lazyflakes.nix              kept (managed by lazyflakes)
+#   ~/.config/fish/local.fish              secrets / machine settings, kept
+#   ~/.config/hypr/local.conf              monitors / input devices, kept
+#
+# The Sway option is the older, unchanged setup: nixos/configuration.sway.nix is
+# installed as configuration.nix as before (hardware-configuration.nix is still kept).
+#
+# Usage: ./install.sh [--wm hypr|sway] [--skip-nixos] [--regen-host] [--print-host]
 
 set -euo pipefail
 
