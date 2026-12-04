@@ -1,0 +1,11 @@
+# Template: install.sh writes ~/.config/hypr/hyprpaper.conf from this file,
+# replacing @WALLPAPER@ with the absolute path of the installed wallpaper.
+splash = false
+ipc = true
+
+# Empty monitor = fallback for every monitor, so it works on any machine.
+wallpaper {
+    monitor =
+    path = @WALLPAPER@
+    fit_mode = cover
+}
