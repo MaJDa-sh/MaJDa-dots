@@ -240,6 +240,34 @@ EOF
     ok "Generated $f"
 }
 
+# Builds ~/.config/fish/local.fish for a machine that does not have one yet,
+# moving secrets out of an old config.fish and the Ollama host out of an old
+# nvim config. Must run before the old configs are moved to *.bak.
+LOCAL_FISH_SEED=""
+prepare_local_fish() {
+    [ -f "$CONFIG/fish/local.fish" ] && return 0
+    local secrets="" ollama=""
+    if [ -f "$CONFIG/fish/config.fish" ]; then
+        secrets=$(grep -E '^\s*set\s+(-[a-zA-Z]*x[a-zA-Z]*|--export|--global --export)\s+[A-Za-z0-9_]*(KEY|TOKEN|SECRET|PASSWORD)[A-Za-z0-9_]*\s' \
+            "$CONFIG/fish/config.fish" || true)
+    fi
+    if [ -f "$CONFIG/nvim/plugin/ollama.nvim.lua" ]; then
+        ollama=$(grep -oE 'url *= *"https?://[^"]+"' "$CONFIG/nvim/plugin/ollama.nvim.lua" \
+            | grep -oE 'https?://[^"]+' | head -n1 || true)
+        case "$ollama" in *127.0.0.1*|*localhost*) ollama="" ;; esac
+    fi
+    LOCAL_FISH_SEED="# Machine-specific fish settings and secrets. Not tracked in git;
+# install.sh keeps this file across reinstalls.
+"
+    [ -n "$secrets" ] && LOCAL_FISH_SEED+="
+$secrets
+"
+    [ -n "$ollama" ] && LOCAL_FISH_SEED+="
+set -gx OLLAMA_HOST $ollama
+"
+    return 0
+}
+
 # ------------------------------------------------------------------------------
 # --print-host: show what would be generated and stop
 # ------------------------------------------------------------------------------
@@ -289,6 +317,8 @@ mkdir -p "$HOME/Pictures" "$CONFIG"
 ok "Copying wallpapers to ~/Pictures..."
 cp wallpaper.jpg wallpaper2.jpg "$HOME/Pictures/"
 
+prepare_local_fish
+
 # install_config <dir> [files to carry over from the previous install...]
 install_config() {
     local dir=$1; shift
@@ -313,7 +343,12 @@ install_config() {
 }
 
 # fish_variables holds universal variables of this machine; never shipped.
-install_config fish fish_variables completions
+install_config fish local.fish fish_variables completions
+if [ ! -f "$CONFIG/fish/local.fish" ]; then
+    printf '%s' "$LOCAL_FISH_SEED" > "$CONFIG/fish/local.fish"
+    chmod 600 "$CONFIG/fish/local.fish"
+    ok "Created $CONFIG/fish/local.fish"
+fi
 
 install_config dunst
 install_config foot
