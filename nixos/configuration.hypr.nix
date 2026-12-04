@@ -13,6 +13,9 @@ let
   unstable = import (builtins.fetchTarball "https://github.com/NixOS/nixpkgs/archive/nixos-unstable.tar.gz") {
     config = config.nixpkgs.config;
   };
+  gdk = pkgs.google-cloud-sdk.withExtraComponents( with pkgs.google-cloud-sdk.components; [
+    gke-gcloud-auth-plugin
+  ]);
 
   nvidia = host.nvidia or { enable = false; };
 in
@@ -247,6 +250,7 @@ fonts = {
      pciutils
      mesa-demos
      vulkan-tools
+     gdk
      tree-sitter
      gcc
      tmux
