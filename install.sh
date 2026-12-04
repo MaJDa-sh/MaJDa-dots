@@ -142,6 +142,18 @@ else
             | sudo tee /etc/nixos/hardware-configuration.nix >/dev/null
     fi
 
+    if [ ! -f /etc/nixos/lazyflakes.nix ]; then
+        sudo tee /etc/nixos/lazyflakes.nix >/dev/null <<'EOF'
+# Managed by lazyflakes: this file is rewritten whenever packages are added
+# or removed there, so changes made here by hand are lost.
+{ config, lib, pkgs, ... }:
+{
+  environment.systemPackages = [
+  ];
+}
+EOF
+    fi
+
     sudo cp "nixos/configuration.$WM.nix" /etc/nixos/configuration.nix
 
     ok "Installed the NixOS configuration for $WM."
