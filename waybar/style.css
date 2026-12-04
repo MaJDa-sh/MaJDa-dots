@@ -60,24 +60,24 @@ window#waybar {
 
 /* CLOCK */
 #clock {
-  padding: 0px 8px;
-  margin: 4px 3px;
-  border-radius: 60px;
+  /* margin: 4px 3px; */
+  /* border-radius: 60px; */
   border: none;
-  background: #fe85e4;
-  padding: 0px 24px;
-  color: #f202be;
+  /* background: #fe85e4; */
+  padding: 0px 8px;
+  color: #666;
   font-weight: 800;
   transition: 0.1s;
 }
 
 .modules-right,
 .modules-left {
-  padding: 0px 3px;
-  background: #feaeed;
+  /* padding: 0px 3px; */
+  /* background: #feaeed; */
   border-radius: 100px;
-  margin: 2px 8px;
+  margin: 0px 12px;
 }
+
 
 /* RIGHT MODULES */
 #pulseaudio,
