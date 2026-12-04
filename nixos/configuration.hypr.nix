@@ -28,6 +28,7 @@ in
   imports =
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
+      ./performance.nix
     ];
 
   networking.hostName = host.hostName;
