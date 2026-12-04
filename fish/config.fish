@@ -32,3 +32,6 @@ if command -q nix-build
         set -gx PRISMA_SCHEMA_ENGINE_BINARY (cat $prisma_cache)/bin/schema-engine
     end
 end
+
+# Second, minimal Neovim config living in ~/.config/mvim
+alias mvim 'NVIM_APPNAME=mvim nvim'
