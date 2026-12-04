@@ -2,9 +2,18 @@
   "layer": "top",
   "position": "top",
 
-  "modules-left": ["clock"],
-  "modules-center": ["hyprland/workspaces"],
-  "modules-right": ["pulseaudio", "battery"],
+  "modules-left": [
+    "clock"
+  ],
+
+  "modules-center": [
+    "hyprland/workspaces"
+  ],
+
+  "modules-right": [
+    "pulseaudio",
+    "battery"
+  ],
 
   "clock": {
     "format": "  {:%H:%M}",
