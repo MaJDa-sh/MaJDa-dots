@@ -41,14 +41,19 @@ CONFIG="${XDG_CONFIG_HOME:-$HOME/.config}"
 # ------------------------------------------------------------------------------
 
 if [ -z "$WM" ]; then
+    default_wm="hypr"
+    if [ -n "${SWAYSOCK:-}" ]; then
+        default_wm="sway"
+    fi
     info "Choose your Window Manager:"
     echo "1) Hyprland (Modern, Blur, Animations)"
     echo "2) Sway (Optimized, Stable, Low RAM)"
-    read -rp "Enter choice [1-2]: " wm_choice
+    read -rp "Enter choice [1-2] (default: $default_wm): " wm_choice
     case "${wm_choice:-}" in
         1) WM="hypr" ;;
         2) WM="sway" ;;
-        *) err "Invalid choice. Defaulting to Hyprland."; WM="hypr" ;;
+        "") WM="$default_wm" ;;
+        *) err "Invalid choice."; exit 1 ;;
     esac
 fi
 
