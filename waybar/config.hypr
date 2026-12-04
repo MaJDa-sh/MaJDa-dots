@@ -4,7 +4,9 @@
   "height": 30,
   "spacing": 4,
 
-  "modules-left": [],
+  "modules-left": [
+    "pulseaudio"
+  ],
 
   "modules-center": [
     "hyprland/workspaces"
@@ -13,7 +15,6 @@
   "modules-right": [
     "network",
     "bluetooth",
-    "pulseaudio",
     "battery",
     "clock"
   ],
@@ -76,7 +77,14 @@
   "pulseaudio": {
     "format": "{icon} {volume}%",
     "format-muted": " muted",
-    "format-icons": ["", "", ""]
+    "format-icons": {
+      "default": [
+        "",
+        "",
+        ""
+      ]
+    },
+    "on-click": "foot -e pulsemixer"
   },
 
   "battery": {
