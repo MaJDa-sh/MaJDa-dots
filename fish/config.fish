@@ -7,6 +7,8 @@ end
 
 fish_vi_key_bindings
 
+set -gx EDITOR nvim
+
 set -gx PATH $HOME/.npm-global/bin $PATH
 
 set -gx ASDF_DATA_DIR $HOME/.asdf
@@ -17,5 +19,3 @@ set -U fish_color_command normal
 set -U fish_color_autosuggestion brblack
 set -U fish_color_param normal
 set -U fish_color_comment brblack
-set -gx EDITOR nvim
-
