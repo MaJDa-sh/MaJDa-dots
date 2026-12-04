@@ -113,6 +113,8 @@ networking.firewall = {
   # Enable the X11 windowing system.
   services.xserver.enable = true;
 
+virtualisation.docker.enable = true;
+
 
   # Configure keymap in X11
   # services.xserver.xkb.layout = "us";
@@ -145,7 +147,7 @@ networking.firewall = {
   users.users.${host.user} = {
     isNormalUser = true;
     shell = pkgs.fish;
-    extraGroups = [ "wheel" "networkManager" "video" "audio" ];
+    extraGroups = [ "wheel" "networkManager" "video" "audio" "docker" ];
     packages = with pkgs; [
       tree
     ];
