@@ -151,3 +151,92 @@ window#waybar {
     background: #fe85e4;
 }
 
+#custom-media-prev,
+#custom-media-play,
+#custom-media-next,
+#mpris {
+    padding: 0 5px;
+    margin: 4px 0px;
+    /* background: #fe85e4; */
+    color: #666;
+    font-weight: 800;
+}
+
+
+#custom-media-prev {
+  border-radius: 60px 30px 30px 60px;
+}
+
+#custom-media-play {
+  border-radius: 5px 5px 5px 5px;
+}
+
+#custom-media-next {
+  border-radius: 30px 60px 60px 30px;
+}
+
+#custom-media-prev:hover,
+#custom-media-play:hover,
+#custom-media-next:hover,
+#mpris:hover {
+    color: #fff;
+}
+
+/* Holographic music player */
+#mpris {
+    padding: 0 6px;
+    /* margin: 4px 3px; */
+    border-radius: 60px;
+    color: #f202be;
+    background: #fe85e4;
+    font-weight: 800;
+    transition: color 0.3s ease;
+}
+
+/* Animated holographic gradient while playing */
+#mpris.playing {
+    background: linear-gradient(
+        110deg,
+        #ff5edb,
+        #b967ff,
+        #69eaff,
+        #ff8bd8,
+        #ff5edb
+    );
+    background-size: 300% 300%;
+    animation: holo-shift 5s ease infinite;
+    color: #3a1644;
+    box-shadow: 0 0 8px rgba(220, 80, 255, 0.35);
+}
+
+/* Softer appearance while paused */
+#mpris.paused {
+    background: #333;
+    color: #666;
+    box-shadow: none;
+}
+
+/* No active player */
+#mpris.stopped {
+    background: #333;
+    color: #666;
+    box-shadow: none;
+}
+
+#custom-power:hover {
+  font-size: 16px;
+  color: #5277C3;
+}
+
+/* Holographic color movement */
+@keyframes holo-shift {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
