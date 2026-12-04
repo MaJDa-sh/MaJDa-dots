@@ -1,0 +1,8 @@
+# Per-machine files: generated or kept by install.sh, never shared.
+nixos/host.nix
+nixos/hardware-configuration.nix
+nixos/lazyflakes.nix
+fish/local.fish
+fish/fish_variables
+hypr/local.conf
+hypr/hyprpaper.conf
