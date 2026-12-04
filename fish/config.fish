@@ -35,3 +35,13 @@ end
 
 # Second, minimal Neovim config living in ~/.config/mvim
 alias mvim 'NVIM_APPNAME=mvim nvim'
+
+if test -x $HOME/linear
+    alias linear "$HOME/linear"
+end
+
+if test -d $HOME/flowMEE
+    alias spr "cd ~/flowMEE/ && devenv up redis postgres"
+    alias s "cd ~/flowMEE/ && devenv shell -- make dev"
+    alias b "cd ~/flowMEE/ && devenv shell -- make build"
+end
