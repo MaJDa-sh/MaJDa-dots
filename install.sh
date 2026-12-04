@@ -1,89 +1,123 @@
 #!/usr/bin/env bash
+# Installs these dotfiles into ~/.config and (on NixOS) /etc/nixos.
 
-# Colors for output
+set -euo pipefail
+
 GREEN='\033[0;32m'
 BLUE='\033[0;34m'
+YELLOW='\033[0;33m'
 RED='\033[0;31m'
-NC='\033[0m' # No Color
+NC='\033[0m'
 
-echo -e "${BLUE}Starting minimal-docs installation...${NC}"
+info() { echo -e "${BLUE}$*${NC}"; }
+ok()   { echo -e "${GREEN}$*${NC}"; }
+warn() { echo -e "${YELLOW}$*${NC}"; }
+err()  { echo -e "${RED}$*${NC}" >&2; }
 
-# Ask for Window Manager choice
-echo -e "${BLUE}Choose your Window Manager:${NC}"
-echo "1) Hyprland (Modern, Blur, Animations)"
-echo "2) Sway (Optimized, Stable, Low RAM)"
-read -p "Enter choice [1-2]: " wm_choice
+cd "$(dirname "$(readlink -f "$0")")"
 
-case $wm_choice in
-    1)
-        WM="hypr"
-        echo -e "${GREEN}Hyprland selected.${NC}"
-        ;;
-    2)
-        WM="sway"
-        echo -e "${GREEN}Sway selected.${NC}"
-        ;;
-    *)
-        echo -e "${RED}Invalid choice. Defaulting to Hyprland.${NC}"
-        WM="hypr"
-        ;;
+WM=""
+
+CONFIG="${XDG_CONFIG_HOME:-$HOME/.config}"
+
+# ------------------------------------------------------------------------------
+# Window manager choice
+# ------------------------------------------------------------------------------
+
+if [ -z "$WM" ]; then
+    info "Choose your Window Manager:"
+    echo "1) Hyprland (Modern, Blur, Animations)"
+    echo "2) Sway (Optimized, Stable, Low RAM)"
+    read -rp "Enter choice [1-2]: " wm_choice
+    case "${wm_choice:-}" in
+        1) WM="hypr" ;;
+        2) WM="sway" ;;
+        *) err "Invalid choice. Defaulting to Hyprland."; WM="hypr" ;;
+    esac
+fi
+
+case "$WM" in
+    hypr|sway) ok "Using $WM." ;;
+    *) err "Unknown window manager: $WM (expected hypr or sway)"; exit 1 ;;
 esac
 
-# Ensure directories exist
-mkdir -p ~/Pictures
-mkdir -p ~/.config
+info "Starting minimal-dots installation..."
 
-# Copy wallpapers
-echo -e "${GREEN}Copying wallpapers to ~/Pictures...${NC}"
-cp wallpaper.jpg ~/Pictures/
-cp wallpaper2.jpg ~/Pictures/
+# ------------------------------------------------------------------------------
+# User configuration
+# ------------------------------------------------------------------------------
 
-# Copy common config folders
-COMMON_FOLDERS=("dunst" "fish" "foot" "nvim")
-for folder in "${COMMON_FOLDERS[@]}"; do
-    if [ -d "$folder" ]; then
-        echo -e "${GREEN}Installing common config: $folder...${NC}"
-        if [ -d "$HOME/.config/$folder" ]; then
-            echo -e "Backing up existing ~/.config/$folder"
-            rm -rf "$HOME/.config/${folder}.bak"
-            mv "$HOME/.config/$folder" "$HOME/.config/${folder}.bak"
+mkdir -p "$HOME/Pictures" "$CONFIG"
+
+ok "Copying wallpapers to ~/Pictures..."
+cp wallpaper.jpg wallpaper2.jpg "$HOME/Pictures/"
+
+# install_config <dir> [files to carry over from the previous install...]
+install_config() {
+    local dir=$1; shift
+    local dest="$CONFIG/$dir"
+    [ -d "$dir" ] || return 0
+
+    ok "Installing $dir..."
+    if [ -e "$dest" ]; then
+        rm -rf "$dest.bak"
+        mv "$dest" "$dest.bak"
+        echo "  Backed up previous config to $dest.bak"
+    fi
+    cp -r "$dir" "$dest"
+
+    local keep
+    for keep in "$@"; do
+        if [ -e "$dest.bak/$keep" ]; then
+            mkdir -p "$(dirname "$dest/$keep")"
+            cp -a "$dest.bak/$keep" "$dest/$keep"
         fi
-        cp -r "$folder" ~/.config/
-    fi
-done
+    done
+}
 
-# Install selected WM config
-if [ -d "$WM" ]; then
-    echo -e "${GREEN}Installing $WM configuration...${NC}"
-    if [ -d "$HOME/.config/$WM" ]; then
-        rm -rf "$HOME/.config/${WM}.bak"
-        mv "$HOME/.config/$WM" "$HOME/.config/${WM}.bak"
-    fi
-    cp -r "$WM" ~/.config/
-fi
+install_config fish
 
-# Special handling for Waybar
-mkdir -p ~/.config/waybar
-if [ -d "$HOME/.config/waybar" ]; then
-    cp waybar/style.css ~/.config/waybar/
-    cp "waybar/config.$WM" ~/.config/waybar/config
-    echo -e "${GREEN}Installed Waybar configuration for $WM.${NC}"
-fi
+install_config dunst
+install_config foot
+install_config nvim
 
-# Copy nixos config to /etc/nixos (requires sudo)
-if [ -d "nixos" ]; then
-    echo -e "${BLUE}Requesting sudo to install NixOS configuration to /etc/nixos...${NC}"
-    if [ -d "/etc/nixos" ]; then
-        echo -e "Backing up existing /etc/nixos to /etc/nixos.bak"
-        sudo rm -rf /etc/nixos.bak
-        sudo cp -r /etc/nixos /etc/nixos.bak
-    fi
-    sudo mkdir -p /etc/nixos
-    sudo cp nixos/hardware-configuration.nix /etc/nixos/
-    sudo cp "nixos/configuration.$WM.nix" /etc/nixos/configuration.nix
-    echo -e "${GREEN}Installed NixOS configuration for $WM.${NC}"
+if [ "$WM" = "hypr" ]; then
+    install_config hypr
 else
-    echo -e "${RED}Warning: nixos directory not found!${NC}"
+    install_config sway
 fi
 
-echo -e "${BLUE}Installation complete! Please restart your session or reload configs.${NC}"
+ok "Installing waybar for $WM..."
+if [ -e "$CONFIG/waybar" ]; then
+    rm -rf "$CONFIG/waybar.bak"
+    mv "$CONFIG/waybar" "$CONFIG/waybar.bak"
+fi
+mkdir -p "$CONFIG/waybar"
+cp waybar/style.css "$CONFIG/waybar/"
+cp "waybar/config.$WM" "$CONFIG/waybar/config"
+
+# ------------------------------------------------------------------------------
+# NixOS configuration
+# ------------------------------------------------------------------------------
+
+if [ ! -e /etc/NIXOS ]; then
+    warn "Not running on NixOS, skipping /etc/nixos."
+else
+    info "Requesting sudo to install the NixOS configuration to /etc/nixos..."
+    sudo mkdir -p /etc/nixos
+
+    if [ -n "$(ls -A /etc/nixos 2>/dev/null)" ]; then
+        echo "Backing up /etc/nixos to /etc/nixos.bak"
+        sudo rm -rf /etc/nixos.bak
+        sudo cp -a /etc/nixos /etc/nixos.bak
+    fi
+
+    sudo cp nixos/hardware-configuration.nix /etc/nixos/
+
+    sudo cp "nixos/configuration.$WM.nix" /etc/nixos/configuration.nix
+
+    ok "Installed the NixOS configuration for $WM."
+    info "Apply with: sudo nixos-rebuild switch"
+fi
+
+info "Installation complete! Please restart your session or reload configs."
