@@ -3,6 +3,10 @@
   font-size: 11px;
 }
 
+#bluetooth {
+  font-size: 16px;
+}
+
 window#waybar {
   background: rgba(51,51,51,0.3);
   /* background: rgba(218, 196, 247, 0); */
@@ -82,16 +86,34 @@ window#waybar {
 /* RIGHT MODULES */
 #pulseaudio,
 #battery,
-#network {
+#bluetooth,
+#network,
+#cpu,
+#custom-power {
+  /* margin: 4px 3px; */
+  /* border-radius: 60px; */
+  /* border: none; */
+  /* background: #fe85e4; */
   padding: 0px 8px;
-  margin: 4px 3px;
-  border-radius: 60px;
-  border: none;
-  background: #fe85e4;
-  padding: 0px 24px;
-  color: #f202be;
+  color: #666;
   font-weight: 800;
   transition: 0.1s;
+}
+
+#battery {
+  font-size: 16px;
+}
+
+#custom-power {
+  font-size: 16px;
+  color: #5277C3;
+}
+
+
+#network,
+#bluetooth, 
+#pulseaudio {
+  padding: 0px 8px;
 }
 
 /* BATTERY STATES */
