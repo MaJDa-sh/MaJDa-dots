@@ -10,40 +10,53 @@ window#waybar {
 
 /* WORKSPACES */
 #workspaces {
-  padding: 0px 3px;
-  background: #feaeed;
-  border-radius: 100px;
-  margin: 2px 8px;
+    padding: 0px 8px;
+    background: #222;
+    border-radius: 0 0 20px 20px;
 }
 
 #workspaces button {
-  padding: 0px 8px;
-  margin: 4px 3px;
-  border-radius: 60px;
-  border: none;
-  background: #fec2f1;
-  color: #fec2f1;
-  transition: 0.2s;
-  font-weight: 900;
-}
-
-#workspaces button.focused {
-  background: #fe85e4;
-  color: #f202be;
-  padding: 0px 25px;
-}
-
-#workspaces button.active {
-  background: #fe85e4;
-  padding: 0px 24px;
-  color: #f202be;
+    padding: 0 12px;
+    min-width: 0;
+    margin: 4px 3px;
+    border: none;
+    border-radius: 60px;
+    background: #333;
+    color: #666;
+    font-size: 16px;
+    font-weight: 900;
+    transition: 0.2s;
 }
 
 #workspaces button:hover {
-  background: #fe85e4;
-  padding: 0px 24px;
-  color: #f202be;
+  padding: 0 24px;
 }
+
+/* Inactive workspaces: show application icons, not numbers */
+#workspaces button.empty {
+    min-width: 0;
+    padding: 0;
+}
+
+/* Active workspace: hide its contents and number */
+#workspaces button.active {
+    min-width: 12px;
+    padding: 0 24px;
+    background: #444;
+    /* color: transparent; */
+}
+
+/* Do not reveal icons on the active workspace */
+#workspaces button.active label {
+    color: transparent;
+    font-size: 0;
+}
+
+#workspaces button:hover {
+    background: #444;
+    color: #fff;
+}
+
 
 /* CLOCK */
 #clock {
@@ -98,3 +111,14 @@ window#waybar {
   font-weight: 500;
   font-size: 16px;
 }
+
+#workspaces .taskbar-window {
+    padding: 0 4px;
+    margin: 2px;
+    border-radius: 8px;
+}
+
+#workspaces .taskbar-window.active {
+    background: #fe85e4;
+}
+
