@@ -11,6 +11,7 @@
   ],
 
   "modules-right": [
+    "network",
     "pulseaudio",
     "battery",
     "clock"
@@ -52,6 +53,16 @@
     "calendar": {
       "iso8601": true
     }
+  },
+
+  "network": {
+    "format-wifi": " ",
+    "format-ethernet": "󰈀",
+    "format-disconnected": "󰖪",
+    "format-disabled": "󰖪",
+    "tooltip-format-wifi": "{essid} ({signalStrength}%)",
+    "tooltip-format-ethernet": "{ifname}",
+    "on-click": "foot -e sh -c 'nmtui; echo Exit code: $?; read -r'"
   },
 
   "pulseaudio": {
