@@ -37,6 +37,10 @@ vim.keymap.set("n", "<S-Tab>", "<cmd>BufferLineCyclePrev<CR>", opts)
 -- Close buffer
 vim.keymap.set("n", "<leader>x", "<cmd>bdelete<CR>", opts)
 
+-- Run LSP code lens on current line (e.g. ruby-lsp "Jump to view", test runners)
+vim.keymap.set("n", "<leader>cc", vim.lsp.codelens.run, { desc = "Run code lens" })
+vim.keymap.set("n", "<leader>cC", vim.lsp.codelens.refresh, { desc = "Refresh code lenses" })
+
 -- Toggle Inlay Hints (requires Neovim 0.10+)
 if vim.lsp.inlay_hint then
   vim.lsp.inlay_hint.enable(true) -- Enable by default
