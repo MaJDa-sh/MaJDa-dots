@@ -5,6 +5,7 @@
   "spacing": 4,
 
   "modules-left": [
+    "custom/power",
     "pulseaudio"
   ],
 
@@ -116,5 +117,12 @@
       "",
       ""
     ]
+  },
+
+  "custom/power": {
+    "format": "",
+    "tooltip": true,
+    "tooltip-format": "Power menu",
+    "on-click": "foot -e ~/.config/waybar/scripts/power-menu"
   }
 }

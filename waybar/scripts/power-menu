@@ -1,0 +1,49 @@
+#!/usr/bin/env bash
+# Power menu for waybar; works under Hyprland and Sway.
+
+lock() {
+  if command -v hyprlock >/dev/null 2>&1 && [ -n "$HYPRLAND_INSTANCE_SIGNATURE" ]; then
+    hyprlock
+  elif command -v swaylock >/dev/null 2>&1; then
+    swaylock -f
+  else
+    loginctl lock-session
+  fi
+}
+
+logout() {
+  if [ -n "$HYPRLAND_INSTANCE_SIGNATURE" ]; then
+    hyprctl dispatch exit
+  elif [ -n "$SWAYSOCK" ]; then
+    swaymsg exit
+  else
+    loginctl terminate-session "${XDG_SESSION_ID:-self}"
+  fi
+}
+
+choice=$(printf '%s\n' \
+  'Lock' \
+  'Suspend' \
+  'Restart' \
+  'Shut down' \
+  'Log out' \
+  'Cancel' |
+  fzf --prompt='Power > ' --reverse --border --height=40%)
+
+case "$choice" in
+  Lock)
+    lock
+    ;;
+  Suspend)
+    systemctl suspend
+    ;;
+  Restart)
+    systemctl reboot
+    ;;
+  "Shut down")
+    systemctl poweroff
+    ;;
+  "Log out")
+    logout
+    ;;
+esac
