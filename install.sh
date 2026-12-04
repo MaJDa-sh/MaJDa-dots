@@ -274,6 +274,8 @@ install_config mvim # second config, started with `mvim` (NVIM_APPNAME=mvim)
 
 if [ "$WM" = "hypr" ]; then
     install_config hypr
+    rm -f "$CONFIG/hypr/hyprpaper.conf.in"
+    sed "s|@WALLPAPER@|$HOME/Pictures/wallpaper.jpg|" hypr/hyprpaper.conf.in > "$CONFIG/hypr/hyprpaper.conf"
 else
     install_config sway
 fi
