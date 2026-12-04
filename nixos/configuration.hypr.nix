@@ -14,6 +14,7 @@ let
     config = config.nixpkgs.config;
   };
 
+  nvidia = host.nvidia or { enable = false; };
 in
 
 {
@@ -114,6 +115,32 @@ networking.firewall = {
   services.xserver.enable = true;
 
 virtualisation.docker.enable = true;
+
+hardware.graphics.enable = true;
+
+  # ---- NVIDIA (only when install.sh found an NVIDIA GPU) ----------------------
+  services.xserver.videoDrivers = lib.mkIf nvidia.enable [ "nvidia" ];
+
+  hardware.nvidia = lib.mkIf nvidia.enable {
+    # Open kernel modules need Turing (RTX 20xx / GTX 16xx) or newer.
+    open = nvidia.open;
+    modesetting.enable = true;
+
+    # "stable", or a legacy branch such as "legacy_580" for Maxwell/Pascal.
+    package = config.boot.kernelPackages.nvidiaPackages.${nvidia.package};
+
+    # Hybrid graphics (iGPU + NVIDIA): render on the iGPU, offload on demand.
+    prime = lib.mkIf (nvidia.prime or false) ({
+      offload.enable = true;
+      offload.enableOffloadCmd = true;
+      nvidiaBusId = nvidia.nvidiaBusId;
+    } // lib.optionalAttrs (nvidia ? intelBusId) {
+      intelBusId = nvidia.intelBusId;
+    } // lib.optionalAttrs (nvidia ? amdgpuBusId) {
+      amdgpuBusId = nvidia.amdgpuBusId;
+    });
+  };
+
 
 
   # Configure keymap in X11
