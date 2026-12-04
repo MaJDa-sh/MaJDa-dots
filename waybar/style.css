@@ -128,10 +128,17 @@ window#waybar {
 #pulseaudio:hover,
 #battery:hover,
 #clock:hover,
-#network:hover {
-  color: #333;
+#bluetooth:hover,
+#cpu:hover,
+#network:hover,
+#custom-power:hover {
+  color: #fff;
   font-weight: 500;
   font-size: 16px;
+}
+
+#network:hover {
+  font-size: 11px;
 }
 
 #workspaces .taskbar-window {
