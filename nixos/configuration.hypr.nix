@@ -238,10 +238,32 @@ fonts = {
      unstable.claude-code
 
      unstable.signal-desktop
+     unstable.spotify-player
 
      unstable.gemini-cli
-
      python315
+     nautilus
+     ripgrep
+     pciutils
+     mesa-demos
+     vulkan-tools
+     tree-sitter
+     gcc
+     tmux
+     libreoffice
+     pipewire
+     alsa-lib
+     unstable.spotatui
+     bluetui
+     pulsemixer
+     btop
+     playerctl
+     chromium
+     gh
+     gopls
+     typescript-language-server
+     unzip
+     openssl
    ];
 
   # Set once at install time and never changed afterwards, so it is per machine.
