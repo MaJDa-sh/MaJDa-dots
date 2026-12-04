@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 
 # Colors for output
-GREEN='\033[0-9;32m'
-BLUE='\033[0-9;34m'
-RED='\033[0-9;31m'
+GREEN='\033[0;32m'
+BLUE='\033[0;34m'
+RED='\033[0;31m'
 NC='\033[0m' # No Color
 
 echo -e "${BLUE}Starting minimal-docs installation...${NC}"
