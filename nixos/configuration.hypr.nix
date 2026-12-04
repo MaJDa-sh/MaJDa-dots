@@ -25,6 +25,22 @@ in
   networking.hostName = host.hostName;
 
   services.tailscale.enable = true;
+#services.openssh = {
+#  enable = true;
+#  openFirewall = false;
+#  settings = {
+#    PasswordAuthentication = false;
+#    KbdInteractiveAuthentication = false;
+#    PermitRootLogin = "no";
+#    AllowUsers = [ host.user ];
+#    MaxAuthTries = 3;
+#    PerSourcePenalties = "crash:3600s authfail:3600s max:86400s";
+#  };
+#};
+services.openssh = {
+  enable = true;
+};
+
 networking.firewall = {
   enable = true;
   trustedInterfaces = [ "tailscale0" ];
@@ -121,6 +137,8 @@ networking.firewall = {
     packages = with pkgs; [
       tree
     ];
+    # Detected from /etc/ssh/authorized_keys.d by install.sh, stored in host.nix.
+    openssh.authorizedKeys.keys = host.sshAuthorizedKeys or [ ];
   };
 
 fonts = {
