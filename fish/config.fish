@@ -20,3 +20,15 @@ set -g fish_color_comment brblack
 # PATH (fish_add_path skips duplicates and missing directories)
 set -gx ASDF_DATA_DIR $HOME/.asdf
 fish_add_path --global --move $HOME/.local/bin $ASDF_DATA_DIR/shims $HOME/.npm-global/bin
+
+# Prisma needs the schema engine from nixpkgs; resolve it once and cache the store path.
+if command -q nix-build
+    set -l prisma_cache $HOME/.cache/prisma-schema-engine-path
+    if not test -s $prisma_cache; or not test -d (cat $prisma_cache)
+        mkdir -p (dirname $prisma_cache)
+        nix-build '<nixpkgs>' -A prisma-engines --no-out-link 2>/dev/null >$prisma_cache
+    end
+    if test -s $prisma_cache
+        set -gx PRISMA_SCHEMA_ENGINE_BINARY (cat $prisma_cache)/bin/schema-engine
+    end
+end
