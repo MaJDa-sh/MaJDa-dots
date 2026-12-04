@@ -24,20 +24,18 @@ in
 
   networking.hostName = host.hostName;
 
-  # Use the GRUB 2 boot loader.
-  boot.loader.systemd-boot.enable = true;
-  boot.loader.grub.enable = false;
-  boot.loader.grub.efiSupport = true;
-
-  boot.loader.efi.efiSysMountPoint = "/boot";
-
-  boot.loader.systemd-boot.configurationLimit = 3;
-  boot.loader.efi.canTouchEfiVariables = true;
-  boot.loader.grub.devices = [ "nodev" ];
-  # boot.loader.grub.efiInstallAsRemovable = true;
-  # boot.loader.efi.efiSysMountPoint = "/boot/efi";
-  # Define on which hard drive you want to install Grub.
-  # boot.loader.grub.device = "/dev/sda"; # or "nodev" for efi only
+  # ---- Boot loader (EFI vs legacy BIOS is detected by install.sh) -------------
+  boot.loader = if host.efi then {
+    systemd-boot.enable = true;
+    systemd-boot.configurationLimit = 3;
+    grub.enable = false;
+    efi.canTouchEfiVariables = true;
+    efi.efiSysMountPoint = host.efiSysMountPoint or "/boot";
+  } else {
+    grub.enable = true;
+    grub.device = host.grubDevice;
+    grub.configurationLimit = 3;
+  };
 
   nixpkgs.config.allowUnfree = true;
 
