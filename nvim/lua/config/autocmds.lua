@@ -1,5 +1,7 @@
 local augroup = vim.api.nvim_create_augroup("user_config", { clear = true })
 
+-- nvim 0.12 auto-enables treesitter indent for Ruby via indents.scm queries,
+-- which is broken. Force the built-in vim-ruby indent instead.
 vim.api.nvim_create_autocmd("FileType", {
   group = augroup,
   pattern = { "ruby", "eruby" },
