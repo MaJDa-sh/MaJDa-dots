@@ -4,7 +4,8 @@
 }
 
 window#waybar {
-  background: rgba(218, 196, 247, 0);
+  background: rgba(51,51,51,0.3);
+  /* background: rgba(218, 196, 247, 0); */
 }
 
 /* WORKSPACES */
