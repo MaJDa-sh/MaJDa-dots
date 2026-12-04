@@ -312,7 +312,8 @@ install_config() {
     done
 }
 
-install_config fish
+# fish_variables holds universal variables of this machine; never shipped.
+install_config fish fish_variables completions
 
 install_config dunst
 install_config foot
