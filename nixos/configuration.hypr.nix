@@ -237,7 +237,6 @@ fonts = {
 
      claude-code
 
-     qwen-code
      signal-desktop
 
      unstable.gemini-cli
