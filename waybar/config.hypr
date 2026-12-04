@@ -88,7 +88,26 @@
   },
 
   "battery": {
-    "format": "{icon} {capacity}%",
-    "format-icons": ["", "", "", "", ""]
+    "states": {
+      "warning": 30,
+      "critical": 15
+    },
+    "format": "{icon}",
+    "format-charging": "󰂄",
+    "format-plugged": "",
+    // "format": "{icon} {capacity}%",
+    // "format-charging": "⚡︎ {capacity}%",
+    // "format-plugged": " {capacity}%",
+    "format-alt": "{icon} {time}",
+    "tooltip": true,
+    "tooltip-format": "{capacity}%",
+
+    "format-icons": [
+      "",
+      "",
+      "",
+      "",
+      ""
+    ]
   }
 }
