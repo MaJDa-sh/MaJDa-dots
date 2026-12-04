@@ -13,6 +13,10 @@ let
   unstable = import (builtins.fetchTarball "https://github.com/NixOS/nixpkgs/archive/nixos-unstable.tar.gz") {
     config = config.nixpkgs.config;
   };
+  nixpkgs2511 = import (builtins.fetchTarball
+    "https://github.com/NixOS/nixpkgs/archive/nixos-25.11.tar.gz") {
+      config = config.nixpkgs.config;
+  };
   gdk = pkgs.google-cloud-sdk.withExtraComponents( with pkgs.google-cloud-sdk.components; [
     gke-gcloud-auth-plugin
   ]);
