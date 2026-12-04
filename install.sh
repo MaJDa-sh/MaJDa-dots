@@ -333,6 +333,7 @@ EOF
             echo "Kept /etc/nixos/host.nix (use --regen-host to redetect)."
         fi
 
+        sudo cp nixos/performance.nix /etc/nixos/
         sudo cp nixos/configuration.hypr.nix /etc/nixos/configuration.nix
     else
         sudo cp nixos/configuration.sway.nix /etc/nixos/configuration.nix
