@@ -286,6 +286,8 @@ fi
 mkdir -p "$CONFIG/waybar"
 cp waybar/style.css "$CONFIG/waybar/"
 cp "waybar/config.$WM" "$CONFIG/waybar/config"
+cp -r waybar/scripts "$CONFIG/waybar/"
+chmod +x "$CONFIG"/waybar/scripts/*
 
 # ------------------------------------------------------------------------------
 # NixOS configuration
