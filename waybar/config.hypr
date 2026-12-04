@@ -6,7 +6,11 @@
 
   "modules-left": [
     "custom/power",
-    "pulseaudio"
+    "pulseaudio",
+    "mpris",
+    "custom/media-prev",
+    "custom/media-play",
+    "custom/media-next"
   ],
 
   "modules-center": [
@@ -124,5 +128,41 @@
     "tooltip": true,
     "tooltip-format": "Power menu",
     "on-click": "foot -e ~/.config/waybar/scripts/power-menu"
-  }
+  },
+  "custom/media-prev": {
+  "format": "󰒮",
+  "tooltip": true,
+  "tooltip-format": "Previous track",
+  "on-click": "playerctl previous"
+},
+
+"custom/media-play": {
+  "format": "󰐊",
+  "tooltip": true,
+  "tooltip-format": "Play / Pause",
+  "on-click": "playerctl play-pause"
+},
+
+"custom/media-next": {
+  "format": "󰒭",
+  "tooltip": true,
+  "tooltip-format": "Next track",
+  "on-click": "playerctl next"
+},
+
+"mpris": {
+  "format": "{player_icon} {title}",
+  "format-paused": "󰏤 {title}",
+  "player-icons": {
+    "default": "󰝚",
+    "spotify": "",
+    "firefox": ""
+  },
+  "max-length": 15,
+  "tooltip-format": "{artist} — {title}",
+  "on-click": "playerctl play-pause",
+  "on-click-middle": "playerctl previous",
+  "on-click-right": "playerctl next"
+}
+
 }
