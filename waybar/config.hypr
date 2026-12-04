@@ -87,6 +87,13 @@
     "on-click": "foot -e pulsemixer"
   },
 
+  "cpu": {
+    "format": " {usage}%",
+    "interval": 2,
+    "on-click": "foot -e btop",
+    "tooltip": true
+  },
+
   "battery": {
     "states": {
       "warning": 30,
