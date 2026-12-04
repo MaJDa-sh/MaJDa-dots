@@ -4,9 +4,7 @@
   "height": 30,
   "spacing": 4,
 
-  "modules-left": [
-    "clock"
-  ],
+  "modules-left": [],
 
   "modules-center": [
     "hyprland/workspaces"
@@ -14,7 +12,8 @@
 
   "modules-right": [
     "pulseaudio",
-    "battery"
+    "battery",
+    "clock"
   ],
 
 "hyprland/workspaces": {
@@ -45,8 +44,14 @@
 },
 
   "clock": {
-    "format": "  {:%H:%M}",
-    "tooltip-format": "{:%A, %d %B %Y}"
+    // "format": "  {:%a %H:%M}",
+    "format": "{:%a %H:%M}",
+    "tooltip-format": "<big>{:%Y %B %d}</big>\n<tt><small>{calendar}</small></tt>",
+    // "format-alt": "📅 {:%d/%m/%Y}",
+    "format-alt": "{:%d/%m/%Y}",
+    "calendar": {
+      "iso8601": true
+    }
   },
 
   "pulseaudio": {
